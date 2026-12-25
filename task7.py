@@ -35,6 +35,11 @@ def check():
     bar.configure(progress_color=color)
     bar.set(score / 5)
 
+    print("\n--- Password Strength Checker ---")
+    print("Password length:", len(password))
+    print("Strength:", status)
+    print(f"Score: {score}/5")
+
 
 # Generate password
 def generate():
@@ -79,6 +84,16 @@ def generate():
     score, status, color = strength(password)
     rating.configure(text=f"{status} Password ({score}/5)",
                      text_color=color)
+    print("\n--- Password Generator ---")
+    print("Password generated successfully!")
+    print("Length:", len(password))
+    print("Uppercase:", bool(upper.get()))
+    print("Lowercase:", bool(lower.get()))
+    print("Numbers:", bool(numbers.get()))
+    print("Symbols:", bool(symbols.get()))
+    print("Avoid confusing characters:", bool(avoid.get()))
+    print("Strength:", status)
+    print(f"Score: {score}/5")   
 
 
 def show():
@@ -92,6 +107,7 @@ def copy():
     if output.get():
         root.clipboard_clear()
         root.clipboard_append(output.get())
+        print("\nPassword copied to clipboard!")
         messagebox.showinfo("Copied", "Password copied")
 
 
